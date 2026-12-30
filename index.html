@@ -1,0 +1,2144 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Bibliothèque numérique collaborative et gratuite Éduc'Ivoire.">
+<title>Éduc'Ivoire | Bibliothèque numérique</title>
+
+<style>
+:root{
+--orange:#f47721;
+--orange2:#ff9b45;
+--ink:#17202b;
+--muted:#697586;
+--bg:#f5f6f8;
+--white:#fff;
+--line:#e7e9ed;
+--green:#16845b;
+--red:#b42318;
+--shadow:0 12px 35px rgba(25,35,50,.08)
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+font-family:Arial,Helvetica,sans-serif;
+background:var(--bg);
+color:var(--ink);
+line-height:1.55
+}
+
+button,input,select,textarea{font:inherit}
+button,a{cursor:pointer}
+a{text-decoration:none;color:inherit}
+
+header{
+background:white;
+border-bottom:1px solid var(--line);
+position:sticky;
+top:0;
+z-index:10
+}
+
+.nav{
+max-width:1160px;
+margin:auto;
+padding:15px 22px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:15px
+}
+
+.brand{
+font-size:21px;
+font-weight:900;
+letter-spacing:-.7px
+}
+
+.brand span{color:var(--orange)}
+
+.nav-right{
+display:flex;
+align-items:center;
+gap:10px
+}
+
+button{
+border:0
+}
+
+.admin-btn,.primary{
+background:var(--orange);
+color:white;
+border-radius:9px;
+padding:11px 15px;
+font-weight:700
+}
+
+.admin-btn:hover,.primary:hover{
+background:#df6412
+}
+
+.deposit-btn{
+background:#202b3a;
+color:white;
+border-radius:9px;
+padding:11px 15px;
+font-weight:700
+}
+
+.deposit-btn:hover{background:#344153}
+
+.ghost{
+border:1px solid var(--line);
+background:white;
+border-radius:9px;
+padding:10px 14px;
+font-weight:700
+}
+
+main{
+max-width:1160px;
+margin:auto;
+padding:34px 22px 70px
+}
+
+.hero{
+background:linear-gradient(115deg,#202b3a,#344153);
+color:white;
+border-radius:20px;
+padding:42px 38px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:24px;
+overflow:hidden;
+position:relative
+}
+
+.hero-copy{
+max-width:680px;
+position:relative;
+z-index:1
+}
+
+.eyebrow{
+font-size:12px;
+text-transform:uppercase;
+letter-spacing:1.7px;
+color:#ffb16f;
+font-weight:800
+}
+
+.hero h1{
+font-size:clamp(30px,5vw,46px);
+line-height:1.12;
+margin:12px 0
+}
+
+.hero p{color:#d9e0e8}
+
+.hero-mark{font-size:76px}
+
+.stats{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:15px;
+margin:22px 0
+}
+
+.stat{
+background:white;
+border:1px solid var(--line);
+border-radius:13px;
+padding:17px 20px;
+box-shadow:var(--shadow)
+}
+
+.stat strong{
+display:block;
+font-size:25px;
+color:var(--orange)
+}
+
+.stat span{
+font-size:12px;
+color:var(--muted);
+font-weight:700
+}
+
+.panel{
+background:white;
+border:1px solid var(--line);
+border-radius:16px;
+padding:23px;
+box-shadow:var(--shadow)
+}
+
+.section-title{
+display:flex;
+justify-content:space-between;
+align-items:end;
+gap:12px;
+margin-bottom:18px
+}
+
+.section-title h2{font-size:23px}
+
+.section-title p{
+color:var(--muted);
+font-size:13px
+}
+
+.filters{
+display:grid;
+grid-template-columns:2fr 1fr 1fr 1fr;
+gap:11px;
+margin-bottom:20px
+}
+
+input,select,textarea{
+width:100%;
+padding:12px 13px;
+border:1px solid #dce1e7;
+border-radius:9px;
+background:white;
+color:var(--ink);
+outline:none
+}
+
+input:focus,select:focus,textarea:focus{
+border-color:var(--orange);
+box-shadow:0 0 0 3px rgba(244,119,33,.12)
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:15px
+}
+
+.card{
+border:1px solid var(--line);
+border-radius:13px;
+padding:18px;
+display:flex;
+flex-direction:column;
+min-height:230px;
+background:white
+}
+
+.tag{
+align-self:flex-start;
+background:#fff0e5;
+color:#bd570f;
+padding:5px 9px;
+border-radius:20px;
+font-size:11px;
+font-weight:800
+}
+
+.card h3{
+font-size:17px;
+margin:12px 0 7px
+}
+
+.meta{
+font-size:12px;
+color:var(--muted);
+display:flex;
+flex-wrap:wrap;
+gap:7px
+}
+
+.description{
+font-size:13px;
+color:#566171;
+margin:12px 0 18px;
+flex:1;
+white-space:pre-wrap
+}
+
+.card-actions{
+display:flex;
+gap:8px;
+align-items:center;
+flex-wrap:wrap
+}
+
+.download{
+background:var(--green);
+color:white;
+padding:9px 12px;
+border-radius:8px;
+font-size:12px;
+font-weight:800
+}
+
+.delete{
+border:1px solid #f0caca;
+color:var(--red);
+background:white;
+padding:8px 10px;
+border-radius:8px;
+font-size:12px;
+font-weight:700
+}
+
+.approve{
+background:#eaf8f0;
+color:#17643d;
+border:1px solid #b9e4c9;
+padding:8px 10px;
+border-radius:8px;
+font-size:12px;
+font-weight:700
+}
+
+.reject{
+background:#fff0ef;
+color:var(--red);
+border:1px solid #f0caca;
+padding:8px 10px;
+border-radius:8px;
+font-size:12px;
+font-weight:700
+}
+
+.empty{
+padding:35px 15px;
+text-align:center;
+color:var(--muted);
+grid-column:1/-1
+}
+
+.empty strong{
+display:block;
+color:var(--ink);
+font-size:17px;
+margin-bottom:5px
+}
+
+footer{
+text-align:center;
+color:var(--muted);
+font-size:12px;
+padding:28px 15px;
+border-top:1px solid var(--line);
+background:white
+}
+
+footer strong{color:var(--orange)}
+
+.modal-backdrop{
+position:fixed;
+inset:0;
+background:rgba(12,18,28,.65);
+display:none;
+align-items:center;
+justify-content:center;
+padding:18px;
+z-index:30
+}
+
+.modal-backdrop.show{display:flex}
+
+.modal{
+background:white;
+width:min(650px,100%);
+max-height:92vh;
+overflow:auto;
+border-radius:16px;
+padding:24px;
+box-shadow:0 25px 80px #0004
+}
+
+.modal-head{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:18px
+}
+
+.modal-head h2{font-size:21px}
+
+.close{
+background:#f0f1f3;
+border-radius:8px;
+width:34px;
+height:34px;
+font-size:20px
+}
+
+.form-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:13px
+}
+
+.field{margin-bottom:13px}
+
+.field label{
+display:block;
+font-size:12px;
+font-weight:800;
+margin-bottom:6px
+}
+
+.full{grid-column:1/-1}
+
+.hint{
+font-size:11px;
+color:var(--muted);
+margin-top:5px
+}
+
+.form-actions{
+display:flex;
+justify-content:flex-end;
+gap:9px;
+margin-top:18px;
+flex-wrap:wrap
+}
+
+.notice{
+display:none;
+padding:11px 13px;
+border-radius:8px;
+margin-bottom:14px;
+font-size:13px
+}
+
+.notice.show{display:block}
+
+.notice.error{
+background:#fff0ef;
+color:#a12620
+}
+
+.notice.success{
+background:#eaf8f0;
+color:#17643d
+}
+
+.admin-status{
+display:none;
+color:var(--green);
+font-size:12px;
+font-weight:800
+}
+
+.admin-status.show{display:inline}
+
+.tabs{
+display:flex;
+gap:8px;
+margin-bottom:18px;
+flex-wrap:wrap
+}
+
+.tab{
+background:#f0f1f3;
+padding:10px 13px;
+border-radius:8px;
+font-weight:700;
+font-size:13px
+}
+
+.tab.active{
+background:var(--orange);
+color:white
+}
+
+.admin-section[hidden]{display:none}
+
+.admin-item{
+border:1px solid var(--line);
+border-radius:12px;
+padding:15px;
+margin-bottom:12px
+}
+
+.admin-item h3{
+font-size:16px;
+margin-bottom:5px
+}
+
+.admin-item p{
+font-size:13px;
+color:var(--muted);
+margin:6px 0
+}
+
+.admin-item-actions{
+display:flex;
+gap:8px;
+flex-wrap:wrap;
+margin-top:12px
+}
+
+@media(max-width:800px){
+
+.cards{grid-template-columns:repeat(2,1fr)}
+.filters{grid-template-columns:1fr 1fr}
+.hero-mark{font-size:55px}
+
+}
+
+@media(max-width:560px){
+
+.nav{padding:13px 12px}
+.brand{font-size:17px}
+
+.nav-right{gap:6px}
+
+.admin-btn,.deposit-btn{
+padding:9px;
+font-size:11px
+}
+
+.admin-status{display:none!important}
+
+main{padding:22px 14px 50px}
+
+.hero{padding:30px 23px}
+
+.hero-mark{display:none}
+
+.stats{gap:8px}
+
+.stat{padding:13px 10px}
+
+.stat strong{font-size:21px}
+
+.stat span{font-size:10px}
+
+.panel{padding:15px}
+
+.section-title{display:block}
+
+.section-title p{margin-top:4px}
+
+.filters,.cards,.form-grid{
+grid-template-columns:1fr
+}
+
+.full{grid-column:auto}
+
+.card{min-height:0}
+
+.modal{padding:18px}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="nav">
+
+<a class="brand" href="#">ÉDUC'<span>IVOIRE</span></a>
+
+<div class="nav-right">
+
+<span class="admin-status" id="adminStatus">
+● Administrateur
+</span>
+
+<button class="deposit-btn" id="depositButton">
++ Déposer un sujet
+</button>
+
+<button class="admin-btn" id="adminButton">
+Administrateur
+</button>
+
+</div>
+</div>
+
+</header>
+
+
+<main>
+
+<section class="hero">
+
+<div class="hero-copy">
+
+<div class="eyebrow">
+Bibliothèque numérique • Terminale
+</div>
+
+<h1>
+Tous tes sujets pour mieux préparer le Bac.
+</h1>
+
+<p>
+Retrouve des sujets, devoirs et compositions classés par matière,
+série et année. Télécharge gratuitement les documents PDF
+et contribue à enrichir notre bibliothèque.
+</p>
+
+</div>
+
+<div class="hero-mark">📚</div>
+
+</section>
+
+
+<section class="stats">
+
+<div class="stat">
+<strong id="totalSubjects">0</strong>
+<span>SUJETS DISPONIBLES</span>
+</div>
+
+<div class="stat">
+<strong id="totalSubjectsTypes">0</strong>
+<span>MATIÈRES REPRÉSENTÉES</span>
+</div>
+
+<div class="stat">
+<strong id="totalPending">0</strong>
+<span>CONTRIBUTIONS EN ATTENTE</span>
+</div>
+
+</section>
+
+
+<section class="panel">
+
+<div class="section-title">
+
+<div>
+<h2>Bibliothèque des sujets</h2>
+<p>Recherche et filtre les documents selon tes besoins.</p>
+</div>
+
+</div>
+
+
+<div class="filters">
+
+<input
+id="searchInput"
+type="search"
+placeholder="Rechercher un sujet, une matière…"
+>
+
+<select id="subjectFilter">
+<option value="">Toutes les matières</option>
+</select>
+
+<select id="seriesFilter">
+<option value="">Toutes les séries</option>
+<option>A1</option>
+<option>A2</option>
+<option>C</option>
+<option>D</option>
+</select>
+
+<select id="typeFilter">
+<option value="">Tous les types</option>
+<option>Sujet d'examen</option>
+<option>Devoir</option>
+<option>Composition</option>
+<option>Corrigé</option>
+<option>Autre</option>
+</select>
+
+</div>
+
+<div class="cards" id="subjectList"></div>
+
+</section>
+
+</main>
+
+
+<footer>
+
+© <span id="currentYear"></span>
+
+<strong>Éduc'Ivoire</strong>
+
+— Réussir ensemble.
+
+Plateforme gratuite de partage de ressources scolaires.
+
+</footer>
+
+
+<!-- FORMULAIRE PUBLIC -->
+
+<div class="modal-backdrop" id="depositModal">
+
+<div class="modal">
+
+<div class="modal-head">
+
+<h2>Contribuer à Éduc'Ivoire</h2>
+
+<button class="close" data-close="depositModal">×</button>
+
+</div>
+
+<div class="notice" id="depositNotice"></div>
+
+<p class="hint" style="margin-bottom:15px">
+Partage un sujet pour aider les autres élèves à réussir.
+Chaque document sera vérifié avant sa publication.
+</p>
+
+<form id="depositForm">
+
+<div class="form-grid">
+
+<div class="field full">
+
+<label for="contributorName">
+Ton nom ou pseudonyme *
+</label>
+
+<input
+id="contributorName"
+required
+maxlength="60"
+placeholder="Ex. Johan"
+>
+
+</div>
+
+
+<div class="field full">
+
+<label for="publicTitle">
+Titre du document *
+</label>
+
+<input
+id="publicTitle"
+required
+maxlength="100"
+placeholder="Ex. Composition de mathématiques"
+>
+
+</div>
+
+
+<div class="field">
+
+<label for="publicSubject">Matière *</label>
+
+<select id="publicSubject" required>
+
+<option value="">Choisir</option>
+<option>Mathématiques</option>
+<option>Physique-Chimie</option>
+<option>SVT</option>
+<option>Philosophie</option>
+<option>Français</option>
+<option>Histoire-Géographie</option>
+<option>Anglais</option>
+<option>Allemand</option>
+<option>Espagnol</option>
+<option>Économie</option>
+<option>Autre</option>
+
+</select>
+
+</div>
+
+
+<div class="field">
+
+<label for="publicSeries">Série *</label>
+
+<select id="publicSeries" required>
+
+<option value="">Choisir</option>
+<option>A1</option>
+<option>A2</option>
+<option>C</option>
+<option>D</option>
+<option>Toutes les séries</option>
+
+</select>
+
+</div>
+
+
+<div class="field">
+
+<label for="publicType">Type de document *</label>
+
+<select id="publicType" required>
+
+<option value="">Choisir</option>
+<option>Sujet d'examen</option>
+<option>Devoir</option>
+<option>Composition</option>
+<option>Corrigé</option>
+<option>Autre</option>
+
+</select>
+
+</div>
+
+
+<div class="field">
+
+<label for="publicYear">Année</label>
+
+<input
+id="publicYear"
+type="number"
+min="2000"
+max="2100"
+placeholder="2026"
+>
+
+</div>
+
+
+<div class="field full">
+
+<label for="publicDescription">Description *</label>
+
+<textarea
+id="publicDescription"
+rows="3"
+maxlength="600"
+required
+placeholder="Présente le document..."
+></textarea>
+
+</div>
+
+
+<div class="field full">
+
+<label for="publicPdf">Document PDF *</label>
+
+<input
+id="publicPdf"
+type="file"
+accept=".pdf,application/pdf"
+required
+>
+
+<div id="pdfPreviewContainer" class="pdf-preview-container" hidden>
+
+    <div class="preview-header">
+        <strong>📄 Aperçu de ton document</strong>
+        <button type="button" id="closePreview">Fermer l'aperçu</button>
+    </div>
+
+    <iframe
+        id="pdfPreview"
+        title="Aperçu du document PDF"
+    ></iframe>
+
+</div>
+
+<p class="hint">
+Format PDF uniquement. Taille maximale : 2 Mo.
+</p>
+
+</div>
+
+</div>
+
+
+<div class="form-actions">
+
+<button
+type="button"
+class="ghost"
+data-close="depositModal"
+>
+Annuler
+</button>
+
+<button
+type="submit"
+class="primary"
+id="submitContribution"
+>
+Envoyer ma contribution
+</button>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+
+<!-- ESPACE ADMINISTRATEUR -->
+
+<div class="modal-backdrop" id="adminModal">
+
+<div class="modal">
+
+<div class="modal-head">
+
+<h2>Espace administrateur</h2>
+
+<button class="close" data-close="adminModal">×</button>
+
+</div>
+
+<div class="notice" id="adminNotice"></div>
+
+
+<!-- CONNEXION -->
+
+<div id="loginView">
+
+<div class="field">
+
+<label for="adminPassword">
+Mot de passe administrateur
+</label>
+
+<input
+id="adminPassword"
+type="password"
+placeholder="Mot de passe"
+>
+
+</div>
+
+<div class="form-actions">
+
+<button class="primary" id="loginButton">
+Se connecter
+</button>
+
+</div>
+
+<p class="hint">
+Mot de passe initial : educivoire2027
+</p>
+
+</div>
+
+
+<!-- TABLEAU DE BORD -->
+
+<div id="adminView" hidden>
+
+<div class="tabs">
+
+<button class="tab active" data-tab="pendingSection">
+Contributions reçues
+</button>
+
+<button class="tab" data-tab="publishedSection">
+Sujets publiés
+</button>
+
+</div>
+
+
+<!-- CONTRIBUTIONS EN ATTENTE -->
+
+<div class="admin-section" id="pendingSection">
+
+<h3 style="margin-bottom:12px">
+Contributions à vérifier
+</h3>
+
+<div id="pendingList"></div>
+
+</div>
+
+
+<!-- SUJETS PUBLIÉS -->
+
+<div class="admin-section" id="publishedSection" hidden>
+
+<h3 style="margin-bottom:12px">
+Bibliothèque publiée
+</h3>
+
+<div id="publishedList"></div>
+
+</div>
+
+
+<div class="form-actions">
+
+<button class="ghost" id="logoutButton">
+Déconnexion
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<script>
+
+/* ==================================
+CONFIGURATION
+================================== */
+
+const ADMIN_PASSWORD = "educivoire2027";
+
+const SUBJECTS_KEY = "educivoire_subjects_v1";
+
+const PENDING_KEY = "educivoire_pending_v1";
+
+const MAX_FILE_SIZE = 2 * 1024 * 1024;
+
+let isAdmin = false;
+
+let subjects = loadData(SUBJECTS_KEY);
+
+let pending = loadData(PENDING_KEY);
+
+const $ = id => document.getElementById(id);
+
+$("currentYear").textContent = new Date().getFullYear();
+
+
+/* ==================================
+CHARGEMENT
+================================== */
+
+function loadData(key){
+
+try{
+
+const data = JSON.parse(localStorage.getItem(key) || "[]");
+
+return Array.isArray(data) ? data : [];
+
+}catch(error){
+
+console.error(error);
+
+return [];
+
+}
+
+}
+
+
+/* ==================================
+SAUVEGARDE
+================================== */
+
+function saveData(key,data){
+
+try{
+
+localStorage.setItem(key,JSON.stringify(data));
+
+return true;
+
+}catch(error){
+
+console.error(error);
+
+return false;
+
+}
+
+}
+
+
+/* ==================================
+SÉCURITÉ HTML
+================================== */
+
+function escapeHTML(value){
+
+return String(value ?? "").replace(
+/[&<>"']/g,
+
+c => ({
+
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#039;"
+
+}[c])
+
+);
+
+}
+
+
+/* ==================================
+IDENTIFIANT
+================================== */
+
+function createId(){
+
+if(
+window.crypto &&
+typeof crypto.randomUUID === "function"
+){
+
+return crypto.randomUUID();
+
+}
+
+return Date.now()+"_"+Math.random().toString(36).slice(2);
+
+}
+
+
+/* ==================================
+NOTIFICATIONS
+================================== */
+
+function notice(id,message,type){
+
+const el = $(id);
+
+el.textContent = message;
+
+el.className = "notice show "+type;
+
+}
+
+
+/* ==================================
+OUVERTURE / FERMETURE MODALES
+================================== */
+
+function openModal(id){
+
+$(id).classList.add("show");
+
+}
+
+function closeModal(id){
+
+$(id).classList.remove("show");
+
+}
+
+document.querySelectorAll("[data-close]").forEach(button=>{
+
+button.addEventListener("click",()=>{
+
+closeModal(button.dataset.close);
+
+});
+
+});
+
+document.querySelectorAll(".modal-backdrop").forEach(modal=>{
+
+modal.addEventListener("click",e=>{
+
+if(e.target===modal){
+
+closeModal(modal.id);
+
+}
+
+});
+
+});
+
+document.addEventListener("keydown",e=>{
+
+if(e.key==="Escape"){
+
+document.querySelectorAll(".modal-backdrop").forEach(modal=>{
+
+closeModal(modal.id);
+
+});
+
+}
+
+});
+
+
+/* ==================================
+BOUTONS
+================================== */
+
+$("depositButton").addEventListener("click",()=>{
+
+$("depositForm").reset();
+
+$("depositNotice").className="notice";
+
+openModal("depositModal");
+
+});
+
+$("adminButton").addEventListener("click",()=>{
+
+$("loginView").hidden=isAdmin;
+
+$("adminView").hidden=!isAdmin;
+
+$("adminNotice").className="notice";
+
+openModal("adminModal");
+
+if(isAdmin){
+
+renderAdmin();
+
+}
+
+});
+
+
+/* ==================================
+FILTRE DES MATIÈRES
+================================== */
+
+function refreshSubjectOptions(){
+
+const current=$("subjectFilter").value;
+
+const values=[
+
+...new Set(subjects.map(s=>s.subject))
+
+].sort((a,b)=>a.localeCompare(b,"fr"));
+
+$("subjectFilter").innerHTML=
+
+'<option value="">Toutes les matières</option>'+
+
+values.map(value=>`
+
+<option value="${escapeHTML(value)}">
+
+${escapeHTML(value)}
+
+</option>
+
+`).join("");
+
+$("subjectFilter").value=
+
+values.includes(current)?current:"";
+
+}
+
+
+/* ==================================
+AFFICHAGE BIBLIOTHÈQUE
+================================== */
+
+function render(){
+
+$("totalSubjects").textContent=subjects.length;
+
+$("totalSubjectsTypes").textContent=
+
+new Set(subjects.map(s=>s.subject)).size;
+
+$("totalPending").textContent=pending.length;
+
+refreshSubjectOptions();
+
+const query=$("searchInput").value
+.trim()
+.toLocaleLowerCase("fr");
+
+const subject=$("subjectFilter").value;
+
+const series=$("seriesFilter").value;
+
+const type=$("typeFilter").value;
+
+
+const filtered=subjects.filter(s=>{
+
+const text=[
+
+s.title,
+s.subject,
+s.description,
+s.series,
+s.type,
+String(s.year||"")
+
+].join(" ").toLocaleLowerCase("fr");
+
+return (
+
+(!query || text.includes(query)) &&
+
+(!subject || subject===s.subject) &&
+
+(!series ||
+s.series===series ||
+s.series==="Toutes les séries") &&
+
+(!type || type===s.type)
+
+);
+
+}).sort((a,b)=>
+
+Number(b.createdAt||0)-Number(a.createdAt||0)
+
+);
+
+
+const list=$("subjectList");
+
+
+if(!filtered.length){
+
+list.innerHTML=`
+
+<div class="empty">
+
+<strong>Aucun sujet trouvé.</strong>
+
+${subjects.length
+?"Essaie de modifier tes filtres."
+:"Les premiers sujets publiés apparaîtront ici."}
+
+</div>
+
+`;
+
+return;
+
+}
+
+
+list.innerHTML=filtered.map(s=>`
+
+<article class="card">
+
+<span class="tag">
+
+${escapeHTML(s.type)}
+
+</span>
+
+<h3>
+
+${escapeHTML(s.title)}
+
+</h3>
+
+<div class="meta">
+
+<span>${escapeHTML(s.subject)}</span>
+
+<span>•</span>
+
+<span>Série ${escapeHTML(s.series)}</span>
+
+${s.year
+?`<span>•</span><span>${escapeHTML(s.year)}</span>`
+:""}
+
+</div>
+
+<p class="description">
+
+${escapeHTML(s.description)}
+
+</p>
+
+<div class="card-actions">
+
+${s.dataUrl && s.dataUrl.startsWith("data:application/pdf;base64,")
+
+?`
+
+<a
+class="download"
+href="${escapeHTML(s.dataUrl)}"
+download="${escapeHTML(s.fileName||"document.pdf")}"
+>
+↓ Télécharger le PDF
+</a>
+
+`
+
+:`<span class="hint">Fichier indisponible</span>`}
+
+${isAdmin
+
+?`
+
+<button
+class="delete"
+data-delete="${escapeHTML(s.id)}"
+>
+Supprimer
+</button>
+
+`
+
+:""}
+
+</div>
+
+</article>
+
+`).join("");
+
+}
+
+
+/* ==================================
+DÉPÔT PUBLIC
+================================== */
+
+$("depositForm").addEventListener("submit",async e=>{
+
+e.preventDefault();
+
+
+const file=$("publicPdf").files[0];
+
+
+if(!file){
+
+notice(
+"depositNotice",
+"Choisis un document PDF.",
+"error"
+);
+
+return;
+
+}
+
+
+// Vérification extension et type MIME
+
+if(
+
+file.type!=="application/pdf" &&
+
+!file.name.toLowerCase().endsWith(".pdf")
+
+){
+
+notice(
+"depositNotice",
+"Le document doit être un fichier PDF.",
+"error"
+);
+
+return;
+
+}
+
+
+// Vérification taille
+
+if(file.size>MAX_FILE_SIZE){
+
+notice(
+"depositNotice",
+"Le PDF dépasse 2 Mo. Réduis sa taille avant de recommencer.",
+"error"
+);
+
+return;
+
+}
+
+
+// Vérification année
+
+const year=$("publicYear").value.trim();
+
+if(year && (Number(year)<2000 || Number(year)>2100)){
+
+notice(
+"depositNotice",
+"Année incorrecte.",
+"error"
+);
+
+return;
+
+}
+
+
+const button=$("submitContribution");
+
+button.disabled=true;
+
+button.textContent="Envoi en cours...";
+
+
+try{
+
+
+// Lecture du PDF
+
+const dataUrl=await new Promise((resolve,reject)=>{
+
+const reader=new FileReader();
+
+reader.onload=()=>resolve(reader.result);
+
+reader.onerror=()=>reject(
+new Error("Impossible de lire le fichier.")
+);
+
+reader.readAsDataURL(file);
+
+});
+
+
+if(
+
+typeof dataUrl!=="string" ||
+
+!dataUrl.startsWith("data:application/pdf;base64,")
+
+){
+
+throw new Error("Le fichier PDF est invalide.");
+
+}
+
+
+// Création contribution
+
+const contribution={
+
+id:createId(),
+
+contributor:$("contributorName").value.trim(),
+
+title:$("publicTitle").value.trim(),
+
+subject:$("publicSubject").value,
+
+series:$("publicSeries").value,
+
+type:$("publicType").value,
+
+year:year,
+
+description:$("publicDescription").value.trim(),
+
+fileName:file.name,
+
+fileSize:file.size,
+
+dataUrl:dataUrl,
+
+createdAt:Date.now()
+
+};
+
+
+// Ajout à la liste d'attente
+
+pending.push(contribution);
+
+
+// Sauvegarde
+
+if(!saveData(PENDING_KEY,pending)){
+
+pending.pop();
+
+throw new Error(
+"Stockage insuffisant. Essaie avec un PDF plus léger."
+);
+
+}
+
+
+// Mise à jour
+
+render();
+
+$("depositForm").reset();
+
+notice(
+"depositNotice",
+"Merci ! Ta contribution a bien été enregistrée. Elle sera vérifiée avant publication.",
+"success"
+);
+
+
+}catch(error){
+
+console.error(error);
+
+notice(
+"depositNotice",
+error.message||"Une erreur est survenue.",
+"error"
+);
+
+}finally{
+
+button.disabled=false;
+
+button.textContent="Envoyer ma contribution";
+
+}
+
+});
+
+
+/* ==================================
+CONNEXION ADMIN
+================================== */
+
+$("loginButton").addEventListener("click",()=>{
+
+if($("adminPassword").value===ADMIN_PASSWORD){
+
+isAdmin=true;
+
+$("adminPassword").value="";
+
+$("adminStatus").classList.add("show");
+
+$("adminButton").textContent="Gérer les sujets";
+
+$("loginView").hidden=true;
+
+$("adminView").hidden=false;
+
+$("adminNotice").className="notice";
+
+render();
+
+renderAdmin();
+
+}else{
+
+notice(
+"adminNotice",
+"Mot de passe incorrect.",
+"error"
+);
+
+}
+
+});
+
+
+/* ==================================
+DÉCONNEXION
+================================== */
+
+$("logoutButton").addEventListener("click",()=>{
+
+isAdmin=false;
+
+$("adminStatus").classList.remove("show");
+
+$("adminButton").textContent="Administrateur";
+
+$("adminView").hidden=true;
+
+$("loginView").hidden=false;
+
+closeModal("adminModal");
+
+render();
+
+});
+
+
+/* ==================================
+GESTION DES ONGLETS ADMIN
+================================== */
+
+document.querySelectorAll("[data-tab]").forEach(button=>{
+
+button.addEventListener("click",()=>{
+
+document.querySelectorAll("[data-tab]").forEach(tab=>{
+
+tab.classList.remove("active");
+
+});
+
+button.classList.add("active");
+
+
+document.querySelectorAll(".admin-section").forEach(section=>{
+
+section.hidden=true;
+
+});
+
+$(button.dataset.tab).hidden=false;
+
+});
+
+});
+
+
+/* ==================================
+AFFICHAGE ADMIN
+================================== */
+
+function renderAdmin(){
+
+if(!isAdmin)return;
+
+
+$("pendingList").innerHTML=pending.length
+
+?pending.map(item=>`
+
+<div class="admin-item">
+
+<h3>${escapeHTML(item.title)}</h3>
+
+<p>
+
+Contributeur : ${escapeHTML(item.contributor)}
+
+</p>
+
+<p>
+
+Matière : ${escapeHTML(item.subject)}
+
+| Série : ${escapeHTML(item.series)}
+
+| Type : ${escapeHTML(item.type)}
+
+</p>
+
+<p>
+
+Année : ${escapeHTML(item.year||"Non précisée")}
+
+</p>
+
+<p>
+
+${escapeHTML(item.description)}
+
+</p>
+
+<div class="admin-item-actions">
+
+<a
+class="download"
+href="${escapeHTML(item.dataUrl)}"
+download="${escapeHTML(item.fileName)}"
+>
+Consulter le PDF
+</a>
+
+<button
+class="approve"
+data-approve="${escapeHTML(item.id)}"
+>
+✓ Approuver
+</button>
+
+<button
+class="reject"
+data-reject="${escapeHTML(item.id)}"
+>
+✕ Refuser
+</button>
+
+</div>
+
+</div>
+
+`).join("")
+
+:`
+
+<div class="empty">
+
+<strong>Aucune contribution en attente.</strong>
+
+Les nouvelles propositions apparaîtront ici.
+
+</div>
+
+`;
+
+
+$("publishedList").innerHTML=subjects.length
+
+?subjects.map(item=>`
+
+<div class="admin-item">
+
+<h3>${escapeHTML(item.title)}</h3>
+
+<p>
+
+${escapeHTML(item.subject)}
+
+• Série ${escapeHTML(item.series)}
+
+</p>
+
+<div class="admin-item-actions">
+
+<button
+class="delete"
+data-delete="${escapeHTML(item.id)}"
+>
+Supprimer le sujet
+</button>
+
+</div>
+
+</div>
+
+`).join("")
+
+:`
+
+<div class="empty">
+
+<strong>Aucun sujet publié.</strong>
+
+</div>
+
+`;
+
+}
+
+
+/* ==================================
+APPROUVER UNE CONTRIBUTION
+================================== */
+
+$("pendingList").addEventListener("click",e=>{
+
+const button=e.target.closest("[data-approve]");
+
+if(!button || !isAdmin)return;
+
+
+const item=pending.find(
+
+s=>String(s.id)===button.dataset.approve
+
+);
+
+if(!item)return;
+
+
+if(!confirm(`Publier « ${item.title} » dans la bibliothèque ?`)){
+
+return;
+
+}
+
+
+const publication={
+
+...item,
+
+publishedAt:Date.now(),
+
+createdAt:item.createdAt||Date.now()
+
+};
+
+
+// On sauvegarde d'abord le sujet publié
+
+subjects.push(publication);
+
+if(!saveData(SUBJECTS_KEY,subjects)){
+
+subjects.pop();
+
+notice(
+"adminNotice",
+"Impossible de publier : espace de stockage insuffisant.",
+"error"
+);
+
+return;
+
+}
+
+
+// Ensuite, on retire la contribution de la liste d'attente
+
+const oldPending=pending;
+
+pending=pending.filter(
+
+s=>String(s.id)!==String(item.id)
+
+);
+
+
+if(!saveData(PENDING_KEY,pending)){
+
+pending=oldPending;
+
+subjects=subjects.filter(
+
+s=>String(s.id)!==String(item.id)
+
+);
+
+saveData(SUBJECTS_KEY,subjects);
+
+notice(
+"adminNotice",
+"Erreur lors de la validation. Réessaie.",
+"error"
+);
+
+return;
+
+}
+
+
+render();
+
+renderAdmin();
+
+notice(
+"adminNotice",
+"Le sujet a été approuvé et publié !",
+"success"
+);
+
+});
+
+
+/* ==================================
+REFUSER UNE CONTRIBUTION
+================================== */
+
+$("pendingList").addEventListener("click",e=>{
+
+const button=e.target.closest("[data-reject]");
+
+if(!button || !isAdmin)return;
+
+
+const item=pending.find(
+
+s=>String(s.id)===button.dataset.reject
+
+);
+
+if(!item)return;
+
+
+if(!confirm(`Refuser la contribution « ${item.title} » ?`)){
+
+return;
+
+}
+
+
+const oldPending=pending;
+
+pending=pending.filter(
+
+s=>String(s.id)!==String(item.id)
+
+);
+
+
+if(!saveData(PENDING_KEY,pending)){
+
+pending=oldPending;
+
+notice(
+"adminNotice",
+"Impossible d'enregistrer cette modification.",
+"error"
+);
+
+return;
+
+}
+
+
+render();
+
+renderAdmin();
+
+notice(
+"adminNotice",
+"Contribution refusée.",
+"success"
+);
+
+});
+
+
+/* ==================================
+SUPPRIMER UN SUJET PUBLIÉ
+================================== */
+
+$("publishedList").addEventListener("click",e=>{
+
+const button=e.target.closest("[data-delete]");
+
+if(!button || !isAdmin)return;
+
+
+const item=subjects.find(
+
+s=>String(s.id)===button.dataset.delete
+
+);
+
+if(!item)return;
+
+
+if(!confirm(`Supprimer définitivement « ${item.title} » ?`)){
+
+return;
+
+}
+
+
+const oldSubjects=subjects;
+
+subjects=subjects.filter(
+
+s=>String(s.id)!==String(item.id)
+
+);
+
+
+if(!saveData(SUBJECTS_KEY,subjects)){
+
+subjects=oldSubjects;
+
+notice(
+"adminNotice",
+"Impossible de supprimer ce document.",
+"error"
+);
+
+return;
+
+}
+
+
+render();
+
+renderAdmin();
+
+notice(
+"adminNotice",
+"Le sujet a été supprimé.",
+"success"
+);
+
+});
+
+
+/* ==================================
+SUPPRESSION DIRECTE DEPUIS LA BIBLIOTHÈQUE
+================================== */
+
+$("subjectList").addEventListener("click",e=>{
+
+const button=e.target.closest("[data-delete]");
+
+if(!button || !isAdmin)return;
+
+
+const item=subjects.find(
+
+s=>String(s.id)===button.dataset.delete
+
+);
+
+if(!item)return;
+
+
+if(!confirm(`Supprimer « ${item.title} » ?`))return;
+
+
+const oldSubjects=subjects;
+
+subjects=subjects.filter(
+
+s=>String(s.id)!==String(item.id)
+
+);
+
+
+if(!saveData(SUBJECTS_KEY,subjects)){
+
+subjects=oldSubjects;
+
+alert("Erreur de stockage.");
+
+return;
+
+}
+
+
+render();
+
+renderAdmin();
+
+});
+
+
+/* ==================================
+RECHERCHE ET FILTRES
+================================== */
+
+["searchInput","subjectFilter","seriesFilter","typeFilter"]
+
+.forEach(id=>{
+
+$(id).addEventListener(
+
+id==="searchInput"?"input":"change",
+
+render
+
+);
+
+});
+
+
+/* ==================================
+INITIALISATION
+================================== */
+
+render();
+
+</script>
+
+</body>
+</html>
